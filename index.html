@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convite Izadora Tavares</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      background: black;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      color: silver;
+    }
+    .btn {
+      padding: 15px 30px;
+      background: silver;
+      color: black;
+      font-weight: bold;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: white;
+    }
+    .monograma {
+      width: 120px;
+      margin-bottom: 30px;
+    }
+    .hidden {
+      display: none;
+    }
+    .tela {
+      max-width: 80%;
+    }
+  </style>
+</head>
+<body>
+  <img src="https://i.imgur.com/qrxFC5N.png" alt="Monograma IT" class="monograma">
+  <div class="tela" id="tela1">
+    <h1>Clique para abrir o convite</h1>
+    <button class="btn" onclick="irPara('tela2')">Abrir</button>
+  </div>
+
+  <div class="tela hidden" id="tela2">
+    <h1>Você está convidado!</h1>
+    <p>Dia 10 de outubro às 20h<br>No Espaço Bella Vista</p>
+    <br>
+    <button class="btn" onclick="irPara('tela3')">Próximo</button>
+  </div>
+
+  <div class="tela hidden" id="tela3">
+    <h1>Traje</h1>
+    <p>Esporte fino - preto, prata ou branco</p>
+    <br>
+    <button class="btn" onclick="irPara('tela4')">Continuar</button>
+  </div>
+
+  <div class="tela hidden" id="tela4">
+    <h1>Escolha o que deseja:</h1>
+    <button class="btn" onclick="window.open('https://maps.google.com', '_blank')">Localização</button><br><br>
+    <button class="btn" onclick="window.open('https://forms.gle/confirma-presenca', '_blank')">Confirmação de presença</button><br><br>
+    <button class="btn" onclick="window.open('https://www.elo7.com.br/presentes', '_blank')">Lista de presentes</button>
+  </div>
+
+  <script>
+    function irPara(telaId) {
+      const telas = document.querySelectorAll('.tela');
+      telas.forEach(t => t.classList.add('hidden'));
+      document.getElementById(telaId).classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
